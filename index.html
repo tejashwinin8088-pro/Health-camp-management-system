@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampCare | Smart Community Health Camp Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--blue:#2563EB;--blue-d:#1D4ED8;--teal:#0F766E;--bg:#F8FAFC;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--r:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05);--bs-primary:#2563EB;--bs-primary-rgb:37,99,235}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{letter-spacing:-.02em;font-weight:700}a{color:var(--blue);text-decoration:none}
+.btn{border-radius:999px;font-weight:600;padding:.5rem 1.15rem}.btn-sm{padding:.3rem .8rem}
+.btn-primary{background:var(--blue);border-color:var(--blue)}.btn-primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn-teal{background:var(--teal);color:#fff;border-color:var(--teal)}.btn-teal:hover{background:#115e59;color:#fff}
+.btn-soft{background:#EFF6FF;color:var(--blue);border:0}.btn-soft:hover{background:#DBEAFE;color:var(--blue-d)}
+.form-control,.form-select{border-radius:10px;border-color:var(--line);padding:.6rem .85rem}
+.form-control:focus,.form-select:focus{border-color:var(--blue);box-shadow:0 0 0 .2rem rgba(37,99,235,.15)}
+.form-label{font-weight:600;font-size:.85rem}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card-x{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-x .head{padding:1rem 1.25rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.card-x .head h5{margin:0;font-size:1rem}.card-x .body,.body.card-x{padding:1.25rem}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:252px;background:#fff;border-right:1px solid var(--line);padding:1.25rem 1rem;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:1040;transition:transform .2s}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--ink);letter-spacing:-.03em;margin-bottom:1.5rem}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center}
+.sidebar nav a{display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;border-radius:10px;color:#475569;font-weight:600;font-size:.92rem;margin-bottom:2px}
+.sidebar nav a:hover{background:#F1F5F9;color:var(--ink)}.sidebar nav a.active{background:#EFF6FF;color:var(--blue)}
+.side-foot{margin-top:auto;font-size:.8rem;padding:.75rem;background:#F0FDFA;border-radius:12px;color:var(--teal)}
+.main{margin-left:252px;flex:1;min-width:0}
+.topbar{height:64px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:1030}
+.content{padding:1.75rem 1.5rem 3rem;max-width:1280px}
+.bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:#F1F5F9}
+.bell .dot{position:absolute;top:-2px;right:-2px;background:#DC2626;color:#fff;font-size:.65rem;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:700}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.page-head h2{margin:0;font-size:1.55rem}.page-head p{margin:0;color:var(--muted)}
+.stat{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.25rem}
+.stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem}
+.ic.primary{background:#DBEAFE;color:var(--blue)}.ic.teal{background:#CCFBF1;color:var(--teal)}
+.stat b{font-size:1.65rem;line-height:1;display:block}.stat span{color:var(--muted);font-size:.85rem}
+.table{margin:0;--bs-table-bg:transparent}
+.table th{font-size:.78rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;padding:.8rem 1.1rem;background:#F8FAFC}
+.table td{padding:.85rem 1.1rem;vertical-align:middle;border-color:var(--line);font-size:.92rem}
+.badge-s{padding:.3rem .65rem;border-radius:999px;font-size:.75rem;font-weight:700;display:inline-block}
+.s-booked,.s-upcoming{background:#DBEAFE;color:#1D4ED8}.s-checked_in,.s-ongoing{background:#FEF3C7;color:#92400E}
+.s-completed{background:#CCFBF1;color:#0F766E}.s-cancelled{background:#FEE2E2;color:#B91C1C}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}.empty i{font-size:2rem;display:block;margin-bottom:.4rem;color:#94A3B8}
+.meter{height:8px;border-radius:99px;background:#E2E8F0;overflow:hidden}.meter>i{display:block;height:100%;background:var(--teal);border-radius:99px}.meter.full>i{background:#DC2626}
+.camp-card{padding:1.25rem;height:100%;display:flex;flex-direction:column;gap:.6rem}
+.camp-card .date{display:inline-flex;flex-direction:column;align-items:center;background:#EFF6FF;color:var(--blue);border-radius:12px;padding:.4rem .8rem;font-weight:800;line-height:1.1}
+.camp-card .date small{font-size:.68rem;font-weight:600}
+.notif{display:flex;gap:.9rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line);align-items:flex-start}.notif.unread{background:#F0F7FF}.notif i{color:var(--blue);margin-top:3px}
+.pub-nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.hero{padding:4.5rem 0 3.5rem;background:radial-gradient(900px 400px at 85% -10%,#DBEAFE,transparent),radial-gradient(600px 300px at 0 100%,#CCFBF1,transparent)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.ticket{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(37,99,235,.13);padding:1.5rem;position:relative}
+.ticket:before,.ticket:after{content:"";position:absolute;top:56%;width:22px;height:22px;background:#EEF6FF;border-radius:50%;border:1px solid var(--line)}
+.ticket:before{left:-12px}.ticket:after{right:-12px}.ticket .perf{border-top:2px dashed var(--line);margin:1.1rem -.2rem}
+.step-n{width:38px;height:38px;flex:none;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.auth-wrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:2rem 1rem}
+.role-tabs a{padding:.45rem 1rem;border-radius:999px;font-weight:600;font-size:.87rem;color:var(--muted)}.role-tabs a.on{background:var(--blue);color:#fff}
+footer.pub{background:#0F172A;color:#94A3B8;padding:2.5rem 0;margin-top:4rem}
+.rec-box{white-space:pre-line;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+@media(max-width:991px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(15,23,42,.4)}.main{margin-left:0}.content{padding:1.25rem 1rem 3rem}}
+</style></head>
+<body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ===== Data layer (browser storage; replaces Flask + SQLite) ===== */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const now=()=>new Date().toISOString().slice(0,16).replace('T',' ');
+function seed(){const d={users:[],doctors:[],patients:[],camps:[],appts:[],records:[],notes:[]};
+ const U=(n,e,p,r,ph)=>{const id=d.users.length+1;d.users.push({id,name:n,email:e,pw:p,role:r,phone:ph});return id};
+ U('Camp Administrator','admin@healthcamp.com','admin123','admin','9000000000');
+ [['Dr. Meera Iyer','meera@healthcamp.com','General Medicine','MBBS, MD',12],['Dr. Arjun Rao','arjun@healthcamp.com','Pediatrics','MBBS, DCH',8],['Dr. Sana Khan','sana@healthcamp.com','Cardiology','MBBS, DM',15],['Dr. Vikram Shah','vikram@healthcamp.com','Orthopedics','MBBS, MS',10],['Dr. Anita Desai','anita@healthcamp.com','Gynecology','MBBS, DGO',11]]
+  .forEach((x,i)=>d.doctors.push({id:i+1,uid:U(x[0],x[1],'','doctor','987654321'+i),spec:x[2],qual:x[3],exp:x[4]}));
+ [['Rahul Verma','Male','O+'],['Priya Nair','Female','A+'],['Amit Singh','Male','B+'],['Lakshmi Devi','Female','AB+'],['Kiran Patel','Male','O-'],['Fatima Sheikh','Female','A-']]
+  .forEach((x,i)=>d.patients.push({id:i+1,uid:U(x[0],x[0].split(' ')[0].toLowerCase()+'@example.com','','patient','912340000'+i),age:24+i*9,gender:x[1],bg:x[2],addr:'Ward '+(i+1)+', Community Colony'}));
+ [['General Health Check-up Camp','Gandhi Community Hall',-20,'completed',60,'Free BP, sugar, BMI screening and general consultation.',[1,2]],
+  ['Blood Donation & Screening Drive','Red Cross Hall',-45,'completed',70,'Voluntary blood donation with haemoglobin and blood group screening.',[1,5]],
+  ['Diabetes & BP Awareness Camp','Town Panchayat Office',0,'ongoing',60,'Walk-in sugar and blood pressure checks with diet counselling.',[1,3,4]],
+  ['Child Wellness & Vaccination Drive','Govt. Primary School Ground',3,'upcoming',40,'Pediatric check-ups, growth monitoring and vaccination guidance.',[2,5]],
+  ['Heart Care & Diabetes Screening','Rotary Club Auditorium',9,'upcoming',50,'ECG, lipid profile counselling and diabetes risk screening.',[1,3]],
+  ['Eye & Dental Care Camp','Lions Seva Bhavan',21,'upcoming',80,'Vision tests, dental hygiene check and referral support.',[2,4]]]
+  .forEach((c,i)=>d.camps.push({id:i+1,title:c[0],loc:c[1],date:day(c[2]),start:'09:00',end:'16:00',cap:c[4],status:c[3],desc:c[5],docs:c[6]}));
+ const tk={};d.patients.forEach((p,pi)=>d.camps.forEach((c,ci)=>{if((pi+ci)%3)return;const done=c.status=='completed',doc=c.docs[(pi+ci)%c.docs.length],id=d.appts.length+1;tk[c.id]=(tk[c.id]||0)+1;
+  d.appts.push({id,pid:p.id,cid:c.id,did:doc,reason:'Routine check-up',token:tk[c.id],status:done?'completed':(c.status=='ongoing'&&pi%2?'checked_in':'booked'),created:now()});
+  if(done)d.records.push({id:d.records.length+1,aid:id,pid:p.id,did:doc,bp:'120/80',temp:'98.4 F',wt:'68 kg',dx:'Healthy - mild vitamin D deficiency',rx:'Vitamin D3 60000 IU weekly x 8 weeks',adv:'Daily 20 min sunlight, balanced diet',fu:'After 3 months',created:now()})}));
+ return d}
+let D;try{D=JSON.parse(localStorage.getItem('cc_db2'))}catch(e){}D=D||seed();
+const save=()=>{try{localStorage.setItem('cc_db2',JSON.stringify(D))}catch(e){}};
+const nid=k=>D[k].reduce((m,x)=>Math.max(m,x.id),0)+1,by=(k,id)=>D[k].find(x=>x.id==id);
+const me=()=>{let u;try{u=by('users',localStorage.getItem('cc_uid2'))}catch(e){}return u};
+const prof=u=>u&&(u.role=='doctor'?D.doctors.find(x=>x.uid==u.id):u.role=='patient'?D.patients.find(x=>x.uid==u.id):null);
+const booked=cid=>D.appts.filter(a=>a.cid==cid&&a.status!='cancelled').length;
+const notify=(uid,msg,link)=>D.notes.push({id:nid('notes'),uid,msg,link,read:0,created:now()});
+const notifyAdmins=(m,l)=>D.users.filter(u=>u.role=='admin').forEach(u=>notify(u.id,m,l));
+const dname=id=>{const d=by('doctors',id);return d?by('users',d.uid).name:null};
+const pname=id=>by('users',by('patients',id).uid).name;
+const view=a=>{const c=by('camps',a.cid),p=by('patients',a.pid);return {...a,camp:c,pn:pname(a.pid),p,dn:dname(a.did),rec:D.records.find(r=>r.aid==a.id)}};
+const scope=()=>{const u=me(),p=prof(u);return D.appts.filter(a=>u.role=='admin'||(u.role=='patient'&&a.pid==p.id)||(u.role=='doctor'&&a.did==p.id)).map(view).sort((a,b)=>b.camp.date.localeCompare(a.camp.date)||a.token-b.token)};
+let FL=[];const flash=(m,t='success')=>FL.push([m,t]);
+
+/* ===== UI helpers ===== */
+const badge=s=>`<span class="badge-s s-${s}">${s.replace('_',' ').replace(/\b\w/g,c=>c.toUpperCase())}</span>`;
+const empty=(i,t)=>`<div class="empty"><i class="bi bi-${i}"></i>${t}</div>`;
+const meter=(b,c)=>`<div class="meter ${b>=c?'full':''}"><i style="width:${Math.min(100,c?Math.round(b/c*100):0)}%"></i></div>`;
+const NAV={admin:[['speedometer2','Dashboard','dashboard'],['calendar-event','Health camps','camps'],['person-badge','Doctors','doctors'],['people','Patients','patients'],['journal-check','Appointments','appts'],['file-medical','Medical records','records'],['graph-up-arrow','Analytics','analytics'],['bell','Notifications','notes']],
+ doctor:[['speedometer2','Dashboard','dashboard'],['calendar-event','Health camps','camps'],['journal-check','Appointments','appts'],['people','Patients','patients'],['file-medical','Medical records','records'],['bell','Notifications','notes']],
+ patient:[['speedometer2','Dashboard','dashboard'],['calendar-event','Find a camp','camps'],['journal-check','My appointments','appts'],['file-medical','My records','records'],['bell','Notifications','notes']]};
+const campDate=c=>`<div class="date">${c.date.slice(8)}<small>${c.date.slice(0,7)}</small></div>`;
+function shell(html,active){const u=me(),f=FL.splice(0).map(([m,t])=>`<div class="alert alert-${t} alert-dismissible" role="alert">${esc(m)}<button class="btn-close" data-bs-dismiss="alert"></button></div>`).join('');
+ if(!u)return `<nav class="pub-nav"><div class="container d-flex align-items-center justify-content-between py-3"><a class="brand mb-0" href="#/"><span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>CampCare</a>
+  <div class="d-flex gap-2 align-items-center"><a class="d-none d-md-inline fw-semibold me-2" href="#/" onclick="setTimeout(()=>document.getElementById('camps')?.scrollIntoView(),50)">Camps</a><a class="btn btn-soft btn-sm" href="#/login/patient">Log in</a><a class="btn btn-primary btn-sm" href="#/register">Register</a></div></div></nav>
+  <main>${f?`<div class="container pt-3">${f}</div>`:''}${html}</main>
+  <footer class="pub"><div class="container d-flex justify-content-between flex-wrap gap-3"><div><b class="text-white">CampCare</b><br>Smart Community Health Camp Management System</div><div class="d-flex gap-3"><a class="text-secondary" href="#/login/doctor">Doctor login</a><a class="text-secondary" href="#/login/admin">Admin login</a></div></div></footer>`;
+ const un=D.notes.filter(n=>n.uid==u.id&&!n.read).length;
+ return `<div class="shell"><aside class="sidebar" id="sb"><a class="brand" href="#/"><span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>CampCare</a>
+  <nav>${NAV[u.role].map(([i,l,h])=>`<a href="#/${h}" class="${active==h?'active':''}"><i class="bi bi-${i}"></i>${l}${h=='notes'&&un?`<span class="badge rounded-pill text-bg-danger ms-auto">${un}</span>`:''}</a>`).join('')}</nav>
+  <div class="side-foot"><i class="bi bi-shield-check"></i> Signed in as <b>${u.role}</b></div></aside>
+  <div class="main"><header class="topbar"><button class="btn btn-soft d-lg-none" onclick="document.getElementById('sb').classList.toggle('open')" aria-label="Menu"><i class="bi bi-list fs-5"></i></button><span class="d-none d-lg-block text-muted small">${u.role[0].toUpperCase()+u.role.slice(1)} portal</span>
+  <div class="d-flex align-items-center gap-3"><a class="bell" href="#/notes" aria-label="Notifications"><i class="bi bi-bell"></i>${un?`<span class="dot">${un}</span>`:''}</a>
+  <div class="dropdown"><a href="#" class="d-flex align-items-center gap-2 text-dark" data-bs-toggle="dropdown"><span class="avatar">${esc(u.name[0])}</span><span class="d-none d-md-block fw-semibold small">${esc(u.name)}</span></a>
+  <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#/">Public site</a></li><li><button class="dropdown-item text-danger" onclick="A.logout()">Log out</button></li></ul></div></div></header>
+  <main class="content">${f}${html}</main></div></div>`}
+const head=(t,p,btn='')=>`<div class="page-head"><div><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>${btn}</div>`;
+const F=(label,name,val='',attrs='',cls='col-md-6')=>`<div class="${cls}"><label class="form-label">${label}</label><input name="${name}" class="form-control" value="${esc(val)}" ${attrs}></div>`;
+const SEL=(label,name,opts,val,cls='col-md-6')=>`<div class="${cls}"><label class="form-label">${label}</label><select name="${name}" class="form-select">${opts.map(o=>`<option ${o==val?'selected':''}>${o}</option>`).join('')}</select></div>`;
+const TA=(label,name,val='',rows=2,cls='col-12',req='')=>`<div class="${cls}"><label class="form-label">${label}</label><textarea name="${name}" rows="${rows}" class="form-control" ${req}>${esc(val)}</textarea></div>`;
+
+function apptTable(list){const u=me();return `<div class="table-responsive"><table class="table"><thead><tr><th>Token</th>${u.role!='patient'?'<th>Patient</th>':''}<th>Camp</th><th>Doctor</th><th>Date</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+ ${list.map(a=>`<tr><td><b>#${a.token}</b></td>${u.role!='patient'?`<td>${esc(a.pn)}</td>`:''}<td>${esc(a.camp.title)}</td><td>${esc(a.dn||'-')}</td><td>${a.camp.date}</td><td>${badge(a.status)}</td><td class="text-end text-nowrap">
+ <button class="btn btn-soft btn-sm" title="Receipt PDF" onclick="A.receipt(${a.id})"><i class="bi bi-receipt"></i></button>
+ ${u.role=='doctor'&&a.status!='cancelled'?`${a.status=='booked'?`<button class="btn btn-soft btn-sm" onclick="A.status(${a.id},'checked_in')">Check in</button> `:''}<a class="btn btn-teal btn-sm" href="#/record/${a.id}">${a.rec?'Edit record':'Consult'}</a>`:''}
+ ${u.role=='admin'?`<span class="d-inline-flex gap-1"><select id="st${a.id}" class="form-select form-select-sm" style="width:auto">${['booked','checked_in','completed','cancelled'].map(s=>`<option value="${s}" ${s==a.status?'selected':''}>${s.replace('_',' ')}</option>`).join('')}</select><button class="btn btn-primary btn-sm" onclick="A.status(${a.id},document.getElementById('st${a.id}').value)">Save</button></span>`:''}
+ ${u.role=='patient'&&['booked','checked_in'].includes(a.status)?`<button class="btn btn-sm btn-outline-danger" onclick="confirm('Cancel this appointment?')&&A.status(${a.id},'cancelled')">Cancel</button>`:''}</td></tr>`).join('')||`<tr><td colspan="7">${empty('journal-x','No appointments yet.')}</td></tr>`}</tbody></table></div>`}
+
+/* ===== Pages ===== */
+const P={};
+P.home=()=>{const tab=sessionStorage.ht||'upcoming',all=D.camps.slice().sort((a,b)=>a.date.localeCompare(b.date)),act=all.filter(c=>c.status!='completed'),n=act.find(c=>c.status=='ongoing')||act[0],cs=all.filter(c=>c.status==tab);if(tab=='completed')cs.reverse();
+ const st=[[D.camps.length,'camps organised'],[D.doctors.length,'volunteer doctors'],[D.patients.length,'patients registered'],[D.appts.filter(a=>a.status=='completed').length,'consultations done']];
+ return `<section class="hero"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-7"><h1>Health camps that come to your neighbourhood.</h1>
+ <p class="lead text-secondary mt-3 mb-4" style="max-width:34rem">Find a free camp near you, book a token in under a minute, and keep every prescription and report in one secure place.</p>
+ <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary btn-lg" href="#/register">Book a free check-up</a><a class="btn btn-light btn-lg border" href="#/" onclick="document.getElementById('camps').scrollIntoView()">See upcoming camps</a></div>
+ <div class="d-flex gap-4 mt-5 flex-wrap">${st.map(([a,b])=>`<div><b class="fs-4">${a}</b><div class="small text-muted">${b}</div></div>`).join('')}</div></div>
+ <div class="col-lg-5">${n?`<div class="ticket"><div class="d-flex justify-content-between align-items-start"><span class="badge-s s-${n.status}">${n.status=='ongoing'?'Happening now':'Next camp'}</span><i class="bi bi-heart-pulse-fill text-primary fs-4"></i></div>
+ <h4 class="mt-3 mb-1">${esc(n.title)}</h4><div class="text-muted"><i class="bi bi-geo-alt"></i> ${esc(n.loc)}</div><div class="perf"></div>
+ <div class="row text-center g-0"><div class="col"><small class="text-muted d-block">Date</small><b>${n.date}</b></div><div class="col"><small class="text-muted d-block">Time</small><b>${n.start}-${n.end}</b></div></div>
+ <div class="mt-3 small d-flex justify-content-between"><span>${n.cap-booked(n.id)} tokens left</span><span class="text-muted">${booked(n.id)}/${n.cap}</span></div>${meter(booked(n.id),n.cap)}
+ <a class="btn btn-primary w-100 mt-3" href="#/book/${n.id}">Get my token</a></div>`:''}</div></div></div></section>
+ <section class="container pt-5" id="camps"><div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3"><h2 class="mb-0">Health camps</h2>
+ <div class="role-tabs d-flex gap-1 bg-white border rounded-pill p-1">${['ongoing','upcoming','completed'].map(s=>`<a href="#/" class="${s==tab?'on':''}" onclick="sessionStorage.ht='${s}';render();return false">${s[0].toUpperCase()+s.slice(1)} (${all.filter(c=>c.status==s).length})</a>`).join('')}</div></div>
+ <div class="row g-3">${cs.map(c=>`<div class="col-md-6 col-lg-4"><div class="card-x camp-card"><div class="d-flex gap-3 align-items-center">${campDate(c)}<div><b>${esc(c.title)}</b><div class="small text-muted"><i class="bi bi-geo-alt"></i> ${esc(c.loc)}</div></div></div>
+ <div>${badge(c.status)}</div><p class="small text-secondary mb-1">${esc(c.desc)}</p>${meter(booked(c.id),c.cap)}<div class="d-flex justify-content-between align-items-center mt-auto pt-2"><small class="text-muted">${c.status=='completed'?D.appts.filter(a=>a.cid==c.id&&a.status=='completed').length+' patients served':booked(c.id)+'/'+c.cap+' booked'}</small>${c.status=='completed'?'<span class="btn btn-sm btn-light disabled">Completed</span>':`<a class="btn btn-soft btn-sm" href="#/book/${c.id}">Book</a>`}</div></div></div>`).join('')||`<p class="text-muted">No ${tab} camps right now.</p>`}</div></section>
+ <section class="container pt-5"><h2 class="mb-4">Three steps to your consultation</h2><div class="row g-4">${[['Register once','Create a free patient account with your basic health details.'],['Pick a camp and doctor','Choose a nearby camp. A token number is issued instantly and a PDF receipt is ready.'],['Meet the doctor','Your diagnosis and prescription are saved to your account and available as a PDF.']].map((s,i)=>`<div class="col-md-4 d-flex gap-3"><span class="step-n">${i+1}</span><div><b>${s[0]}</b><p class="text-secondary small mb-0">${s[1]}</p></div></div>`).join('')}</div></section>`};
+P.login=role=>{role=['admin','doctor','patient'].includes(role)?role:'patient';let body;
+ if(role=='admin')body=`<form onsubmit="A.login(event,'admin')"><div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required autofocus></div><div class="mb-4"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div><button class="btn btn-primary w-100">Log in</button></form><div class="small text-muted text-center mt-3 pt-3 border-top">Demo: admin@healthcamp.com / admin123</div>`;
+ else if(role=='doctor')body=`<p class="text-center text-muted small mb-3">Choose your name to open your dashboard.</p><div class="d-grid gap-2">${D.doctors.map(d=>{const u=by('users',d.uid);return `<button class="btn btn-light border text-start d-flex align-items-center gap-3 py-2" onclick="A.docLogin(${d.id})"><span class="avatar">${esc(u.name.replace('Dr. ','')[0])}</span><span><b class="d-block">${esc(u.name)}</b><small class="text-muted">${esc(d.spec)}</small></span></button>`}).join('')||'<p class="text-muted text-center">No doctors yet. Ask the admin to add one.</p>'}</div>`;
+ else body=`<form onsubmit="A.patLogin(event)"><div class="mb-3"><label class="form-label">Your name</label><input name="name" class="form-control" placeholder="Any name" required autofocus></div><div class="mb-4"><label class="form-label">Email</label><input type="email" name="email" class="form-control" placeholder="any@email.com" required></div><button class="btn btn-primary w-100">Continue</button></form><p class="text-center small mt-3 mb-0 text-muted">Any name and email works. A new patient account is created automatically.</p><p class="text-center small mt-2 mb-0">Want to add health details? <a href="#/register">Register</a></p>`;
+ return `<div class="auth-wrap"><div class="card-x body" style="width:100%;max-width:430px;padding:2rem"><div class="role-tabs d-flex gap-1 mb-4 justify-content-center">${['patient','doctor','admin'].map(r=>`<a class="${r==role?'on':''}" href="#/login/${r}">${r[0].toUpperCase()+r.slice(1)}</a>`).join('')}</div>
+ <h3 class="text-center mb-1">${role[0].toUpperCase()+role.slice(1)} login</h3><p class="text-center text-muted small mb-4">${role=='doctor'?'Doctors on the CampCare team.':role=='admin'?'Enter your credentials to continue.':'Book camps and view your records.'}</p>${body}</div></div>`};
+P.register=()=>`<div class="auth-wrap"><div class="card-x body" style="width:100%;max-width:640px;padding:2rem"><h3>Create your patient account</h3><p class="text-muted small mb-4">Free for everyone. Your data is visible only to you and your doctor.</p>
+ <form class="row g-3" onsubmit="A.register(event)">${F('Full name','name','','required')}${F('Phone','phone','','required')}${F('Email','email','','type=email required','col-12')}
+ ${F('Age','age','','type=number min=0 max=120 required','col-4')}${SEL('Gender','gender',['Male','Female','Other'],'','col-4')}${SEL('Blood group','bg',['A+','A-','B+','B-','AB+','AB-','O+','O-'],'','col-4')}${TA('Address','addr')}
+ <div class="col-12"><button class="btn btn-primary w-100">Create account</button></div></form><p class="text-center small mt-3 mb-0">Already registered? <a href="#/login/patient">Log in</a></p></div></div>`;
+P.dashboard=()=>{const u=me(),p=prof(u),L=scope();let t,st,list,note='';
+ if(u.role=='admin'){t='Admin dashboard';st=[['Health camps',D.camps.length,'calendar-event','primary'],['Doctors',D.doctors.length,'person-badge','teal'],['Patients',D.patients.length,'people','primary'],['Appointments',D.appts.length,'journal-check','teal']];list=L.slice(0,8)}
+ else if(u.role=='doctor'){t='Doctor dashboard';st=[['My appointments',L.length,'journal-check','primary'],['Waiting for consult',L.filter(a=>['booked','checked_in'].includes(a.status)).length,'hourglass-split','teal'],['Consultations done',L.filter(a=>a.status=='completed').length,'check2-circle','primary'],['Assigned camps',D.camps.filter(c=>c.docs.includes(p.id)).length,'calendar-event','teal']];list=L.filter(a=>['booked','checked_in'].includes(a.status)).slice(0,8)}
+ else{t='Welcome, '+u.name.split(' ')[0];st=[['Upcoming visits',L.filter(a=>['booked','checked_in'].includes(a.status)).length,'calendar-check','primary'],['Completed visits',L.filter(a=>a.status=='completed').length,'check2-circle','teal'],['Medical records',D.records.filter(r=>r.pid==p.id).length,'file-medical','primary'],['Open camps',D.camps.filter(c=>c.status!='completed').length,'geo-alt','teal']];list=L.slice(0,6)}
+ let cs=D.camps.filter(c=>c.status!='completed'&&(u.role!='doctor'||c.docs.includes(p.id))).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+ return head(t,'Here is what is happening across your camps.',u.role=='patient'?'<a class="btn btn-primary" href="#/camps"><i class="bi bi-plus-lg"></i> Book a camp</a>':u.role=='admin'?'<a class="btn btn-primary" href="#/camp/new"><i class="bi bi-plus-lg"></i> New camp</a>':'')+
+ `<div class="row g-3 mb-4">${st.map(s=>`<div class="col-6 col-xl-3"><div class="card-x stat"><span class="ic ${s[3]}"><i class="bi bi-${s[2]}"></i></span><div><b>${s[1]}</b><span>${s[0]}</span></div></div></div>`).join('')}</div>
+ <div class="row g-3"><div class="col-xl-8"><div class="card-x"><div class="head"><h5>${u.role=='doctor'?'Waiting patients':'Recent appointments'}</h5><a href="#/appts" class="small fw-semibold">View all</a></div>${apptTable(list)}</div></div>
+ <div class="col-xl-4"><div class="card-x"><div class="head"><h5>Upcoming camps</h5></div>${cs.map(c=>`<div class="d-flex gap-3 p-3 border-bottom align-items-center"><div class="camp-card p-0 border-0">${campDate(c)}</div><div><b class="small">${esc(c.title)}</b><div class="small text-muted">${esc(c.loc)}</div></div></div>`).join('')||empty('calendar-x','No upcoming camps.')}</div></div></div>`};
+P.camps=()=>{const u=me(),p=prof(u),q=(sessionStorage.cq||'').toLowerCase(),st=sessionStorage.cs||'';
+ const cs=D.camps.filter(c=>(c.title+c.loc).toLowerCase().includes(q)&&(!st||c.status==st)).sort((a,b)=>b.date.localeCompare(a.date));
+ const mine=u.role=='patient'?D.appts.filter(a=>a.pid==p.id&&a.status!='cancelled').map(a=>a.cid):[];
+ return head(u.role=='admin'?'Manage health camps':'Health camps','Search by name or location, or filter by status.',u.role=='admin'?'<a class="btn btn-primary" href="#/camp/new"><i class="bi bi-plus-lg"></i> New camp</a>':'')+
+ `<form class="row g-2 mb-3" onsubmit="event.preventDefault();sessionStorage.cq=this.q.value;sessionStorage.cs=this.s.value;render()"><div class="col-md-6"><input class="form-control" name="q" value="${esc(sessionStorage.cq||'')}" placeholder="Search camps..."></div>
+ <div class="col-md-3"><select class="form-select" name="s"><option value="">All statuses</option>${['upcoming','ongoing','completed'].map(s=>`<option value="${s}" ${st==s?'selected':''}>${s}</option>`).join('')}</select></div><div class="col-md-3"><button class="btn btn-soft w-100">Apply filters</button></div></form>
+ <div class="row g-3">${cs.map(c=>{const b=booked(c.id);return `<div class="col-md-6 col-xl-4"><div class="card-x camp-card"><div class="d-flex justify-content-between">${campDate(c)}${badge(c.status)}</div><h5 class="mb-0">${esc(c.title)}</h5>
+ <div class="small text-muted"><i class="bi bi-geo-alt"></i> ${esc(c.loc)}<br><i class="bi bi-clock"></i> ${c.start} - ${c.end}<br><i class="bi bi-person-badge"></i> ${c.docs.map(dname).filter(Boolean).join(', ')||'No doctors assigned'}</div>
+ <p class="small text-secondary mb-0">${esc(c.desc)}</p>${meter(b,c.cap)}<small class="text-muted">${b} of ${c.cap} tokens booked</small>
+ <div class="d-flex gap-2 mt-auto pt-2">${u.role=='admin'?`<a class="btn btn-soft btn-sm flex-fill" href="#/camp/${c.id}">Edit</a><button class="btn btn-outline-danger btn-sm" onclick="confirm('Delete this camp and all its appointments?')&&A.campDel(${c.id})">Delete</button>`:
+ u.role=='patient'?(mine.includes(c.id)?'<span class="btn btn-sm btn-light disabled flex-fill">Already booked</span>':c.status!='completed'&&b<c.cap?`<a class="btn btn-primary btn-sm flex-fill" href="#/book/${c.id}">Book appointment</a>`:`<span class="btn btn-sm btn-light disabled flex-fill">${c.status=='completed'?'Completed':'Full'}</span>`):''}</div></div></div>`}).join('')||`<div class="col-12 card-x">${empty('calendar-x','No camps match your search.')}</div>`}</div>`};
+P.camp=id=>{const c=id=='new'?{docs:[]}:by('camps',id);if(!c)return P.nf();
+ return head(id=='new'?'Create a health camp':'Edit camp')+`<form class="card-x body row g-3" style="max-width:860px" onsubmit="A.campSave(event,'${id}')">${F('Camp title','title',c.title,'required','col-md-8')}${SEL('Status','status',['upcoming','ongoing','completed'],c.status,'col-md-4')}${F('Location','loc',c.loc,'required','col-12')}
+ ${F('Date','date',c.date,'type=date required','col-md-3')}${F('Start','start',c.start||'09:00','type=time required','col-md-3')}${F('End','end',c.end||'16:00','type=time required','col-md-3')}${F('Capacity','cap',c.cap||50,'type=number min=1 required','col-md-3')}${TA('Description','desc',c.desc,3)}
+ <div class="col-12"><label class="form-label">Assign doctors</label><div class="d-flex flex-wrap gap-3">${D.doctors.map(d=>`<label class="form-check"><input class="form-check-input" type="checkbox" name="docs" value="${d.id}" ${c.docs.includes(d.id)?'checked':''}> <span class="form-check-label">${esc(by('users',d.uid).name)} <small class="text-muted">(${esc(d.spec)})</small></span></label>`).join('')||'<span class="text-muted small">Add doctors first.</span>'}</div></div>
+ <div class="col-12 d-flex gap-2"><button class="btn btn-primary">Save camp</button><a class="btn btn-light border" href="#/camps">Cancel</a></div></form>`};
+P.doctors=()=>head('Doctors','Volunteer doctors and their camp workload.','<a class="btn btn-primary" href="#/doctor/new"><i class="bi bi-plus-lg"></i> Add doctor</a>')+
+ `<div class="card-x"><div class="table-responsive"><table class="table"><thead><tr><th>Doctor</th><th>Specialization</th><th>Experience</th><th>Camps</th><th>Appointments</th><th class="text-end">Actions</th></tr></thead><tbody>${D.doctors.map(d=>{const u=by('users',d.uid);return `<tr><td><b>${esc(u.name)}</b><div class="small text-muted">${esc(u.email)} · ${esc(u.phone)}</div></td><td>${esc(d.spec)}<div class="small text-muted">${esc(d.qual)}</div></td><td>${d.exp} yrs</td><td>${D.camps.filter(c=>c.docs.includes(d.id)).length}</td><td>${D.appts.filter(a=>a.did==d.id).length}</td>
+ <td class="text-end text-nowrap"><a class="btn btn-soft btn-sm" href="#/doctor/${d.id}">Edit</a> <button class="btn btn-outline-danger btn-sm" onclick="confirm('Remove this doctor?')&&A.docDel(${d.id})">Remove</button></td></tr>`}).join('')||`<tr><td colspan=6>${empty('person-badge','No doctors yet. Add the first one.')}</td></tr>`}</tbody></table></div></div>`;
+P.doctor=id=>{const d=id=='new'?null:by('doctors',id);if(id!='new'&&!d)return P.nf();const u=d?by('users',d.uid):{};
+ return head(d?'Edit doctor':'Add a doctor')+`<form class="card-x body row g-3" style="max-width:760px" onsubmit="A.docSave(event,'${id}')">${F('Full name','name',u.name,'required')}${F('Phone','phone',u.phone)}${F('Email (login)','email',u.email,'type=email required')}
+ ${F('Specialization','spec',d?.spec,'required','col-md-5')}${F('Qualification','qual',d?.qual,'','col-md-5')}${F('Years','exp',d?.exp||0,'type=number min=0','col-md-2')}<div class="col-12 d-flex gap-2"><button class="btn btn-primary">Save doctor</button><a class="btn btn-light border" href="#/doctors">Cancel</a></div></form>`};
+P.patients=()=>{const u=me(),q=(sessionStorage.pq||'').toLowerCase();let L=D.patients.map(p=>({...p,u:by('users',p.uid)})).filter(p=>(p.u.name+p.u.email+p.u.phone).toLowerCase().includes(q));
+ if(u.role=='doctor'){const me_=prof(u);L=L.filter(p=>D.appts.some(a=>a.pid==p.id&&a.did==me_.id))}
+ return head('Patients',u.role=='admin'?'Everyone registered with CampCare.':'Patients you have been assigned.')+`<form class="mb-3" style="max-width:420px" onsubmit="event.preventDefault();sessionStorage.pq=this.q.value;render()"><input class="form-control" name="q" value="${esc(sessionStorage.pq||'')}" placeholder="Search name, email or phone, then press Enter"></form>
+ <div class="card-x"><div class="table-responsive"><table class="table"><thead><tr><th>Patient</th><th>Age / Gender</th><th>Blood</th><th>Phone</th><th>Visits</th><th class="text-end">Actions</th></tr></thead><tbody>${L.map(p=>`<tr><td><b>${esc(p.u.name)}</b><div class="small text-muted">${esc(p.u.email)}</div></td><td>${p.age} / ${p.gender}</td><td>${p.bg}</td><td>${esc(p.u.phone)}</td><td>${D.appts.filter(a=>a.pid==p.id).length}</td>
+ <td class="text-end text-nowrap"><a class="btn btn-soft btn-sm" href="#/patient/${p.id}">View</a> ${u.role=='admin'?`<button class="btn btn-outline-danger btn-sm" onclick="confirm('Delete this patient and all their data?')&&A.patDel(${p.id})">Delete</button>`:''}</td></tr>`).join('')||`<tr><td colspan=6>${empty('people','No patients found.')}</td></tr>`}</tbody></table></div></div>`};
+P.patient=id=>{const p=by('patients',id);if(!p)return P.nf();const u=by('users',p.uid),ap=D.appts.filter(a=>a.pid==p.id).map(view),rs=D.records.filter(r=>r.pid==p.id);
+ return head(esc(u.name),`${p.age} yrs · ${p.gender} · Blood group ${p.bg} · ${esc(u.phone)} · ${esc(u.email)}`,'<a class="btn btn-light border" href="#/patients">Back</a>')+
+ `<div class="row g-3"><div class="col-lg-6"><div class="card-x"><div class="head"><h5>Visit history</h5></div>${ap.map(a=>`<div class="p-3 border-bottom d-flex justify-content-between"><div><b class="small">${esc(a.camp.title)}</b><div class="small text-muted">${a.camp.date} · ${esc(a.dn||'No doctor')}</div></div>${badge(a.status)}</div>`).join('')||empty('journal-x','No visits.')}</div></div>
+ <div class="col-lg-6"><div class="card-x"><div class="head"><h5>Medical records</h5></div>${rs.map(r=>`<div class="p-3 border-bottom"><div class="d-flex justify-content-between"><b class="small">${esc(by('camps',by('appts',r.aid).cid).title)}</b><a class="small" href="#" onclick="A.recPdf(${r.id});return false">PDF</a></div><div class="small text-muted">${r.created.slice(0,10)} · ${esc(dname(r.did)||'')}</div><div class="small mt-1"><b>Diagnosis:</b> ${esc(r.dx)}</div></div>`).join('')||empty('file-medical','No records yet.')}</div></div></div>`};
+P.appts=()=>{const u=me(),st=sessionStorage.as||'';let L=scope();if(st)L=L.filter(a=>a.status==st);
+ return head(u.role=='patient'?'My appointments':'Appointments','Download receipts'+(u.role!='patient'?', update status':'')+(u.role=='doctor'?' and write medical records':'')+'.',u.role=='patient'?'<a class="btn btn-primary" href="#/camps">Book another camp</a>':'')+
+ `<div class="d-flex gap-2 flex-wrap mb-3">${['','booked','checked_in','completed','cancelled'].map(s=>`<button class="btn btn-sm ${st==s?'btn-primary':'btn-light border'}" onclick="sessionStorage.as='${s}';render()">${s.replace('_',' ')||'All'}</button>`).join('')}</div><div class="card-x">${apptTable(L)}</div>`};
+P.book=cid=>{const c=by('camps',cid);if(!c||c.status=='completed')return P.nf();if(!me())return location.hash='#/login/patient';if(me().role!='patient')return P.nf();const b=booked(c.id);
+ return head('Book an appointment')+`<div class="row g-3"><div class="col-lg-5"><div class="card-x body"><h5>${esc(c.title)}</h5><div class="text-muted small mb-3"><i class="bi bi-geo-alt"></i> ${esc(c.loc)}<br><i class="bi bi-calendar"></i> ${c.date}, ${c.start}-${c.end}</div><p class="small text-secondary">${esc(c.desc)}</p>${meter(b,c.cap)}<small class="text-muted">${c.cap-b} tokens left</small></div></div>
+ <div class="col-lg-7"><form class="card-x body" onsubmit="A.book(event,${c.id})"><div class="mb-3"><label class="form-label">Preferred doctor</label><select name="did" class="form-select"><option value="">Assign automatically</option>${c.docs.map(d=>`<option value="${d}">${esc(dname(d))} - ${esc(by('doctors',d).spec)}</option>`).join('')}</select></div>
+ <div class="mb-3"><label class="form-label">What would you like checked?</label><textarea name="reason" rows="3" class="form-control" placeholder="e.g. Blood pressure, headaches, child vaccination"></textarea></div><button class="btn btn-primary" ${b>=c.cap?'disabled':''}>Confirm booking</button> <a class="btn btn-light border" href="#/camps">Back</a></form></div></div>`};
+P.records=()=>{const u=me(),p=prof(u);const L=D.records.filter(r=>u.role=='admin'||(u.role=='patient'&&r.pid==p.id)||(u.role=='doctor'&&r.did==p.id)).sort((a,b)=>b.id-a.id);
+ return head(u.role=='patient'?'My medical records':'Medical records','Diagnoses and prescriptions from health camps.')+`<div class="row g-3">${L.map(r=>`<div class="col-lg-6"><div class="card-x body"><div class="d-flex justify-content-between align-items-start"><div><b>${esc(by('camps',by('appts',r.aid).cid).title)}</b><div class="small text-muted">${r.created.slice(0,10)} · ${esc(dname(r.did)||'Doctor')}${u.role!='patient'?' · Patient: '+esc(pname(r.pid)):''}</div></div><button class="btn btn-soft btn-sm" onclick="A.recPdf(${r.id})"><i class="bi bi-download"></i> PDF</button></div>
+ <div class="small text-muted mt-2">BP ${esc(r.bp||'-')} · Temp ${esc(r.temp||'-')} · Weight ${esc(r.wt||'-')}</div><div class="mt-2"><small class="fw-bold">Diagnosis</small><div class="rec-box">${esc(r.dx)}</div></div><div class="mt-2"><small class="fw-bold">Prescription</small><div class="rec-box">${esc(r.rx)}</div></div></div></div>`).join('')||`<div class="col-12 card-x">${empty('file-medical','No medical records yet. They appear after a doctor consultation.')}</div>`}</div>`};
+P.record=aid=>{const a=scope().find(x=>x.id==aid);if(!a||me().role!='doctor'||a.status=='cancelled')return P.nf();const r=a.rec||{};
+ return head('Consultation: '+esc(a.pn),`${a.p.age} yrs · ${a.p.gender} · ${a.p.bg} · ${esc(a.camp.title)} · Token #${a.token}`)+(a.reason?`<div class="alert alert-info"><b>Patient's concern:</b> ${esc(a.reason)}</div>`:'')+
+ `<form class="card-x body row g-3" style="max-width:860px" onsubmit="A.recSave(event,${a.id})">${F('Blood pressure','bp',r.bp,'placeholder=120/80','col-md-4')}${F('Temperature','temp',r.temp,'placeholder="98.6 F"','col-md-4')}${F('Weight','wt',r.wt,'placeholder="65 kg"','col-md-4')}
+ ${TA('Diagnosis','dx',r.dx,2,'col-12','required')}${TA('Prescription','rx',r.rx,3)}${TA('Advice','adv',r.adv,2,'col-md-8')}${F('Follow-up','fu',r.fu,'placeholder="After 2 weeks"','col-md-4')}
+ <div class="col-12 d-flex gap-2"><button class="btn btn-teal">Save record and complete</button><a class="btn btn-light border" href="#/appts">Cancel</a></div></form>`};
+P.notes=()=>{const u=me(),L=D.notes.filter(n=>n.uid==u.id).sort((a,b)=>b.id-a.id).slice(0,100);
+ return head('Notifications','Booking, status and record updates.',`<button class="btn btn-soft" onclick="A.readAll()" ${L.some(n=>!n.read)?'':'disabled'}><i class="bi bi-check2-all"></i> Mark all as read</button>`)+
+ `<div class="card-x">${L.map(n=>`<div class="notif ${n.read?'':'unread'}"><i class="bi bi-bell${n.read?'':'-fill'}"></i><div class="flex-fill">${n.link?`<a class="text-dark" href="${n.link}">${esc(n.msg)}</a>`:esc(n.msg)}<div class="small text-muted">${n.created}</div></div></div>`).join('')||empty('bell-slash','You are all caught up.')}</div>`};
+P.analytics=()=>{const s=summ();return head('Analytics and reports','Live figures from your data.','<button class="btn btn-primary" onclick="A.reportPdf()"><i class="bi bi-file-earmark-pdf"></i> Download PDF report</button>')+
+ `<div class="row g-3 mb-3">${[['Camps','camps'],['Doctors','doctors'],['Patients','patients'],['Appointments','appointments'],['Completed','completed'],['Cancelled','cancelled']].map(([l,k])=>`<div class="col-6 col-md-4 col-xl-2"><div class="card-x stat"><div><b>${s[k]}</b><span>${l}</span></div></div></div>`).join('')}</div>
+ <div class="row g-3">${[['cCamps','Bookings per camp','col-lg-8'],['cStatus','Appointment status','col-lg-4'],['cSpec','Appointments by specialization','col-lg-6'],['cGender','Patients by gender','col-lg-3'],['cTrend','Camps by month','col-lg-3']].map(([i,t,w])=>`<div class="${w}"><div class="card-x"><div class="head"><h5>${t}</h5></div><div class="body" style="height:290px"><canvas id="${i}"></canvas></div></div></div>`).join('')}</div>`};
+P.nf=()=>`<div class="auth-wrap"><div class="text-center"><h1 class="display-3 fw-bold text-primary">404</h1><p class="lead">We could not find that page, or you do not have access.</p><a class="btn btn-primary" href="#/">Back to home</a></div></div>`;
+const summ=()=>({camps:D.camps.length,doctors:D.doctors.length,patients:D.patients.length,appointments:D.appts.length,completed:D.appts.filter(a=>a.status=='completed').length,cancelled:D.appts.filter(a=>a.status=='cancelled').length});
+const count=(arr,f)=>{const m={};arr.forEach(x=>{const k=f(x);m[k]=(m[k]||0)+1});return{labels:Object.keys(m),values:Object.values(m)}};
+function charts(){const B='#2563EB',T='#0F766E',pal=[B,T,'#F59E0B','#DC2626','#7C3AED','#64748B'];Chart.defaults.font.family="'Plus Jakarta Sans',sans-serif";
+ const mk=(id,type,d,o={})=>new Chart(document.getElementById(id),{type,data:{labels:d.labels,datasets:[{data:d.values,backgroundColor:type=='line'?'rgba(37,99,235,.12)':pal,borderColor:type=='line'?B:'#fff',fill:true,tension:.35,borderRadius:8,borderWidth:type=='line'?3:2}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:o.ix,plugins:{legend:{display:['doughnut','pie'].includes(type),position:'bottom'}},scales:['doughnut','pie'].includes(type)?{}:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:'#F1F5F9'}},x:{grid:{display:false}}}}});
+ mk('cCamps','bar',{labels:D.camps.map(c=>c.title),values:D.camps.map(c=>booked(c.id))});mk('cStatus','doughnut',count(D.appts,a=>a.status));mk('cGender','pie',count(D.patients,p=>p.gender));
+ mk('cSpec','bar',count(D.appts,a=>by('doctors',a.did)?.spec||'Unassigned'),{ix:'y'});mk('cTrend','line',(()=>{const c=count(D.camps.slice().sort((a,b)=>a.date.localeCompare(b.date)),x=>x.date.slice(0,7));return c})())}
+
+/* ===== PDF (jsPDF replaces ReportLab) ===== */
+function mkpdf(title,rows,file){const d=new jspdf.jsPDF();d.setFontSize(20);d.setTextColor(37,99,235);d.text('CampCare',15,20);d.setFontSize(9);d.setTextColor(100);d.text('Smart Community Health Camp Management',195,20,{align:'right'});
+ d.setDrawColor(15,118,110);d.setLineWidth(.8);d.line(15,24,195,24);d.setTextColor(15,23,42);d.setFontSize(15);d.text(title,15,36);let y=48;d.setFontSize(10);
+ rows.forEach(([k,v])=>{d.setFont(undefined,'bold');d.text(String(k),15,y);d.setFont(undefined,'normal');const l=d.splitTextToSize(String(v||'-'),130);d.text(l,65,y);y+=Math.max(8,l.length*5+3);if(y>280){d.addPage();y=20}});d.save(file)}
+
+/* ===== Actions ===== */
+const fd=e=>{e.preventDefault();return Object.fromEntries(new FormData(e.target))};
+const A={
+ login(e,role){const f=fd(e),u=D.users.find(x=>x.email==f.email.trim().toLowerCase()&&x.role==role&&x.pw==f.password);if(!u){flash('Incorrect email or password for the '+role+' portal.','danger');return render()}localStorage.setItem('cc_uid2',u.id);location.hash='#/dashboard'},
+ docLogin(id){localStorage.setItem('cc_uid2',by('doctors',id).uid);location.hash='#/dashboard'},
+ patLogin(e){const f=fd(e),em=f.email.trim().toLowerCase();let u=D.users.find(x=>x.email==em&&x.role=='patient');
+  if(!u){if(D.users.some(x=>x.email==em)){flash('That email belongs to a doctor or admin. Use a different email.','danger');return render()}
+   const id=nid('users');D.users.push({id,name:f.name.trim(),email:em,pw:'',role:'patient',phone:''});D.patients.push({id:nid('patients'),uid:id,age:'',gender:'Other',bg:'-',addr:''});
+   notify(id,'Welcome to CampCare! Browse camps and book your first appointment.','#/camps');notifyAdmins('New patient registered: '+f.name.trim(),'#/patients');save();u=by('users',id)}
+  localStorage.setItem('cc_uid2',u.id);location.hash='#/dashboard'},
+ logout(){localStorage.removeItem('cc_uid2');flash('You have been logged out.');location.hash='#/'},
+ register(e){const f=fd(e),em=f.email.trim().toLowerCase();if(D.users.some(u=>u.email==em)){flash('That email is already registered. Try logging in.','danger');return render()}
+  const id=nid('users');D.users.push({id,name:f.name.trim(),email:em,pw:'',role:'patient',phone:f.phone});D.patients.push({id:nid('patients'),uid:id,age:+f.age,gender:f.gender,bg:f.bg,addr:f.addr});
+  notify(id,'Welcome to CampCare! Browse upcoming camps and book your first appointment.','#/camps');notifyAdmins('New patient registered: '+f.name,'#/patients');localStorage.setItem('cc_uid2',id);save();flash('Account created. Welcome to CampCare!');location.hash='#/dashboard'},
+ campSave(e,id){const f=new FormData(e.target),o={title:f.get('title').trim(),loc:f.get('loc').trim(),date:f.get('date'),start:f.get('start'),end:f.get('end'),cap:+f.get('cap')||50,status:f.get('status'),desc:f.get('desc'),docs:f.getAll('docs').map(Number)};e.preventDefault();
+  let c;if(id=='new'){c={id:nid('camps'),...o};D.camps.push(c)}else{c=by('camps',id);const old=c.docs;Object.assign(c,o)}
+  o.docs.forEach(d=>notify(by('doctors',d).uid,`You have been assigned to '${o.title}' on ${o.date}.`,'#/camps'));save();flash(id=='new'?'Camp created.':'Camp updated.');location.hash='#/camps'},
+ campDel(id){D.appts.filter(a=>a.cid==id).forEach(a=>D.records=D.records.filter(r=>r.aid!=a.id));D.appts=D.appts.filter(a=>a.cid!=id);D.camps=D.camps.filter(c=>c.id!=id);save();flash('Camp deleted along with its appointments.');render()},
+ docSave(e,id){const f=fd(e),em=f.email.trim().toLowerCase(),d=id=='new'?null:by('doctors',id);if(D.users.some(u=>u.email==em&&u.id!=d?.uid)){flash('That email already belongs to another account.','danger');return render()}
+  if(d){const u=by('users',d.uid);Object.assign(u,{name:f.name,email:em,phone:f.phone});if(f.password)u.pw=f.password;Object.assign(d,{spec:f.spec,qual:f.qual,exp:+f.exp||0});flash('Doctor updated.')}
+  else{const uid=nid('users');D.users.push({id:uid,name:f.name,email:em,pw:'',role:'doctor',phone:f.phone});D.doctors.push({id:nid('doctors'),uid,spec:f.spec,qual:f.qual,exp:+f.exp||0});notify(uid,'Welcome to CampCare. Your doctor account is ready.','#/dashboard');flash('Doctor added.')}
+  save();location.hash='#/doctors'},
+ docDel(id){const d=by('doctors',id);D.appts.filter(a=>a.did==id).forEach(a=>a.did=null);D.camps.forEach(c=>c.docs=c.docs.filter(x=>x!=id));D.users=D.users.filter(u=>u.id!=d.uid);D.doctors=D.doctors.filter(x=>x.id!=id);save();flash('Doctor removed.');render()},
+ patDel(id){const p=by('patients',id),ids=D.appts.filter(a=>a.pid==id).map(a=>a.id);D.records=D.records.filter(r=>r.pid!=id);D.appts=D.appts.filter(a=>a.pid!=id);D.users=D.users.filter(u=>u.id!=p.uid);D.patients=D.patients.filter(x=>x.id!=id);save();flash('Patient and their history deleted.');render()},
+ book(e,cid){const f=fd(e),c=by('camps',cid),p=prof(me());
+  if(D.appts.some(a=>a.cid==cid&&a.pid==p.id&&a.status!='cancelled')){flash('You already have an appointment at this camp.','warning');return render()}
+  if(booked(cid)>=c.cap){flash('This camp is full. Please choose another camp.','danger');return render()}
+  let did=f.did?+f.did:c.docs.length?c.docs.slice().sort((x,y)=>D.appts.filter(a=>a.cid==cid&&a.did==x&&a.status!='cancelled').length-D.appts.filter(a=>a.cid==cid&&a.did==y&&a.status!='cancelled').length)[0]:null;
+  const tok=D.appts.filter(a=>a.cid==cid).reduce((m,a)=>Math.max(m,a.token),0)+1;D.appts.push({id:nid('appts'),pid:p.id,cid,did,reason:f.reason,token:tok,status:'booked',created:now()});
+  notify(me().id,`Appointment confirmed for '${c.title}' on ${c.date}. Your token is #${tok}.`,'#/appts');if(did)notify(by('doctors',did).uid,`New appointment: ${me().name} at '${c.title}' (token #${tok}).`,'#/appts');notifyAdmins(`${me().name} booked '${c.title}'.`,'#/appts');
+  save();flash('Appointment booked. Download your receipt below.');location.hash='#/appts'},
+ status(id,s){const a=view(by('appts',id)),u=me();const ok={patient:['cancelled'],doctor:['checked_in','cancelled'],admin:['booked','checked_in','completed','cancelled']}[u.role];if(!ok.includes(s))return;
+  by('appts',id).status=s;if(u.role!='patient')notify(by('patients',a.pid).uid,`Your appointment at '${a.camp.title}' is now ${s.replace('_',' ')}.`,'#/appts');else notifyAdmins(`${u.name} cancelled their appointment at '${a.camp.title}'.`,'#/appts');
+  save();flash('Appointment marked as '+s.replace('_',' ')+'.');render()},
+ recSave(e,aid){const f=fd(e),a=by('appts',aid);let r=D.records.find(x=>x.aid==aid);const o={bp:f.bp,temp:f.temp,wt:f.wt,dx:f.dx,rx:f.rx,adv:f.adv,fu:f.fu};
+  if(r)Object.assign(r,o);else D.records.push({id:nid('records'),aid,pid:a.pid,did:prof(me()).id,created:now(),...o});a.status='completed';
+  notify(by('patients',a.pid).uid,`Your medical record from '${by('camps',a.cid).title}' is ready to view and download.`,'#/records');save();flash('Medical record saved. Appointment marked completed.');location.hash='#/appts'},
+ readAll(){D.notes.filter(n=>n.uid==me().id).forEach(n=>n.read=1);save();render()},
+ receipt(id){const a=view(by('appts',id));mkpdf('Appointment Receipt',[['Receipt No.','CC-'+String(a.id).padStart(5,'0')],['Token number','#'+a.token],['Patient',a.pn],['Health camp',a.camp.title],['Venue',a.camp.loc],['Date & time',`${a.camp.date}, ${a.camp.start} - ${a.camp.end}`],['Doctor',a.dn||'To be assigned'],['Reason',a.reason],['Status',a.status.replace('_',' ')],['Fee','FREE (Community service)'],['Note','Carry this receipt and a photo ID. Arrive 15 minutes early.']],'receipt-'+a.id+'.pdf')},
+ recPdf(id){const r=by('records',id),p=by('patients',r.pid);mkpdf('Medical Record',[['Patient',`${pname(r.pid)} (${p.gender}, ${p.age} yrs, ${p.bg})`],['Camp',by('camps',by('appts',r.aid).cid).title],['Doctor',dname(r.did)],['Date',r.created.slice(0,10)],['Blood pressure',r.bp],['Temperature',r.temp],['Weight',r.wt],['Diagnosis',r.dx],['Prescription',r.rx],['Advice',r.adv],['Follow-up',r.fu]],'medical-record-'+id+'.pdf')},
+ reportPdf(){const s=summ();mkpdf('Camp Analytics Report',[['Health camps',s.camps],['Doctors',s.doctors],['Patients',s.patients],['Appointments',s.appointments],['Completed',s.completed],['Cancelled',s.cancelled],...D.camps.map(c=>[c.title,`${c.date} · ${c.status} · ${booked(c.id)}/${c.cap} booked`])],'camp-report-'+new Date().toISOString().slice(0,10)+'.pdf')}
+};
+
+/* ===== Router ===== */
+const ROLES={camps:['admin','doctor','patient'],camp:['admin'],doctors:['admin'],doctor:['admin'],patients:['admin','doctor'],patient:['admin','doctor'],appts:0,book:['patient'],records:0,record:['doctor'],notes:0,analytics:['admin'],dashboard:0};
+function render(){const [pg,arg]=(location.hash.replace(/^#\/?/,'')||'home').split('/'),u=me();let html,active=pg;
+ if(!P[pg]&&pg!='login'){location.hash='#/';return}
+ if(pg=='book'&&!u){flash('Please log in as a patient to book.','warning');return location.hash='#/login/patient'}
+ if(['home','login','register'].includes(pg)){if(u&&pg!='home')return location.hash='#/dashboard';html=pg=='login'?P.login(arg):P[pg]();document.getElementById('app').innerHTML=shell(html,pg);if(pg!='home')scrollTo(0,0);return}
+ if(!u){flash('Please log in to continue.','warning');return location.hash='#/login/patient'}
+ if(ROLES[pg]&&!ROLES[pg].includes(u.role)){html=P.nf()}else html=pg=='analytics'?P.analytics():P[pg](arg);
+ if(['camp','book'].includes(pg))active='camps';if(pg=='doctor')active='doctors';if(['patient'].includes(pg))active='patients';if(pg=='record')active='appts';
+ document.getElementById('app').innerHTML=shell(pg=='home'?P.home():html,active);if(pg=='analytics'&&html.includes('cCamps'))charts()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script></body></html>
